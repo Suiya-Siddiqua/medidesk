@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MediDesk – Smart Hospital</title>
+<meta name="claude:search" content="MediDesk is a bright, colorful mobile hospital portal demo with separate patient, doctor and reception logins. Patients chat or speak with an AI voice assistant that recommends a doctor, book timed appointment slots, and request an ambulance in emergencies. Doctors manage their queue; reception dispatches ambulances. Similar to a hospital OPD booking and SOS app.">
+<style>
+:root{--bg:#f3f0ff;--card:#fff;--tx:#1d1636;--mu:#6b6485;--pr:#6c2bd9;--pt:#fff;--bd:#e2dbf7;--hi:#e11d48;--md:#e67e00;--lo:#0f9d58;--g:linear-gradient(135deg,#ff3d81,#ff8a2b);--g2:linear-gradient(135deg,#6c2bd9,#2d7bff);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14102a;--card:#1f1a3d;--tx:#f4f1ff;--mu:#b3aad6;--pr:#a78bfa;--bd:#352d63;--hi:#ff6b8a;--md:#ffb53d;--lo:#4cd39a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14102a;--card:#1f1a3d;--tx:#f4f1ff;--mu:#b3aad6;--pr:#a78bfa;--bd:#352d63;--hi:#ff6b8a;--md:#ffb53d;--lo:#4cd39a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px;background:var(--g2);color:#fff;border-radius:0 0 22px 22px}
+h1{margin:0;font-size:22px}.mu{color:var(--mu);font-size:14px}header .mu{color:#e9e2ff}
+nav{display:flex;gap:6px;padding:10px 12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{flex:1;padding:10px 2px;border:2px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font-size:13px;font-weight:700}
+nav button.on{background:var(--g);color:#fff;border-color:transparent}nav button.sos{background:var(--hi);color:#fff;border-color:transparent}
+main{padding:8px 14px 40px;max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 3px 10px rgba(108,43,217,.08)}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:76px}
+.btn{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:14px;background:var(--g2);color:#fff;font-size:16px;font-weight:700;text-align:center;text-decoration:none}
+.btn.s{background:var(--bg);color:var(--tx);border:2px solid var(--bd)}.btn.sm{display:inline-block;width:auto;padding:8px 14px;margin:0;font-size:14px}
+.btn.red{background:linear-gradient(135deg,#e11d48,#ff6a3d);font-size:19px;padding:16px}.btn.org{background:var(--g)}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid currentColor}
+.High{color:var(--hi)}.Medium{color:var(--md)}.Low{color:var(--lo)}
+.q{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tok{font-size:20px;font-weight:800;color:var(--pr)}
+.hint{background:var(--bg);border:2px dashed var(--bd);border-radius:12px;padding:10px;font-size:14px;margin-top:10px}
+.av{width:46px;height:46px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.msgs{max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.m{padding:9px 12px;border-radius:16px;max-width:88%;white-space:pre-wrap}
+.m.u{align-self:flex-end;background:var(--g);color:#fff}.m.b{align-self:flex-start;background:var(--bg);border:2px solid var(--bd)}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:10px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font-weight:700}.seg button.on{background:var(--g2);color:#fff;border-color:transparent}
+.slots{display:flex;flex-wrap:wrap;gap:6px}.slots button{padding:8px 10px;border:2px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:13px;font-weight:600}
+.slots button.on{background:var(--g2);color:#fff;border-color:transparent}.slots button:disabled{opacity:.35;text-decoration:line-through}
+.ib{width:46px;flex:none;border:0;border-radius:12px;background:var(--bg);border:2px solid var(--bd);font-size:20px;padding:0}
+.ib.rec{background:var(--hi);animation:p 1s infinite}@keyframes p{50%{opacity:.55}}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.pills .tag{opacity:.45}.pills .tag.dn{opacity:1;color:var(--lo)}
+footer{padding:0 16px 24px;text-align:center;color:var(--mu);font-size:12px}
+</style>
+</head>
+<body>
+<header><div><h1>🏥 MediDesk</h1><div class="mu" id="who">Smart hospital portal</div></div><button class="btn s sm" id="lo" hidden>Log out</button></header>
+<nav id="nav" hidden></nav>
+<main id="app"></main>
+<footer>Demo for learning. Data lives only in this browser. AI suggestions are not medical advice.</footer>
+<script>
+const DOCS=[
+{id:"D101",n:"Dr. Anita Rao",d:"General Medicine",x:12,e:"MBBS, MD",days:[1,2,3,4,5,6],s:9,f:13,c:"#2d7bff",k:"fever cough cold throat headache stomach vomit diarrhea diabetes bp weakness"},
+{id:"D102",n:"Dr. Rahul Mehta",d:"Cardiology",x:15,e:"MBBS, DM Cardiology",days:[1,3,5],s:10,f:14,c:"#e11d48",k:"chest heart palpitation breath bp pressure"},
+{id:"D103",n:"Dr. Sneha Kulkarni",d:"Dermatology",x:8,e:"MBBS, MD Dermatology",days:[2,4,6],s:11,f:15,c:"#f59e0b",k:"skin rash acne hair itch allergy"},
+{id:"D104",n:"Dr. Arjun Nair",d:"Orthopedics",x:10,e:"MBBS, MS Ortho",days:[1,2,3,4,5],s:14,f:18,c:"#10b981",k:"bone fracture joint back knee sprain injury shoulder"},
+{id:"D105",n:"Dr. Priya Shetty",d:"Pediatrics",x:9,e:"MBBS, MD Pediatrics",days:[1,2,3,4,5,6],s:10,f:14,c:"#a855f7",k:"child baby infant kid vaccination"},
+{id:"D106",n:"Dr. Farah Khan",d:"Gynecology",x:11,e:"MBBS, MS OBG",days:[2,4,6],s:9,f:13,c:"#ec4899",k:"pregnancy period menstrual women gyn"}];
+const FLEET=[{id:"AMB-01",drv:"Ravi Kumar"},{id:"AMB-02",drv:"Suresh Naik"},{id:"AMB-03",drv:"Imran Sheikh"}];
+const ST=["Dispatched","On the way","Arrived","At hospital","Completed"];
+const DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dn=id=>(DOCS.find(d=>d.id===id)||{n:"Unknown"}).n,col=id=>(DOCS.find(d=>d.id===id)||{c:"#888"}).c;
+const h12=m=>{const h=Math.floor(m/60);return((h+11)%12+1)+":"+String(m%60).padStart(2,"0")+(h<12?" AM":" PM")};
+const ymd=t=>t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+const dl=v=>{const t=new Date(v+"T00:00");return DN[t.getDay()]+", "+t.getDate()+" "+MN[t.getMonth()]};
+const tm=d=>d.days.map(i=>DN[i]).join(", ")+" · "+h12(d.s*60)+"–"+h12(d.f*60);
+const when=a=>a.date?" · 📅 "+dl(a.date)+(a.time!=null?", "+h12(a.time):" (walk-in)"):"";
+let D={U:[],A:[],E:[],N:100},me=null,tab="",chat=[],book=null,sel=null,role="patient",mode="in",err="",busy=false,dic=null,listening=false,speakOn=false,sendFn=null;
+async function sha(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return btoa(s)}}
+function save(){try{localStorage.setItem("md3",JSON.stringify({D,me}))}catch(e){}}
+async function init(){
+ try{let s=JSON.parse(localStorage.getItem("md3")||localStorage.getItem("md2")||"null");if(s&&s.D){D=s.D;D.E=D.E||[];me=s.me}}catch(e){}
+ if(!D.U.length){for(const d of DOCS)D.U.push({id:d.id.toLowerCase(),role:"doctor",name:d.n,did:d.id,pw:await sha("doc123")});D.U.push({id:"reception",role:"reception",name:"Front Desk",pw:await sha("rec123")});save()}
+ try{claude.use("dictation").then(d=>{if(!d)return;dic=d;let base="";
+  d.onPartial(({text})=>{const i=$("ci");if(i)i.value=(base+" "+text).trim()});
+  d.onFinal(({text})=>{base=(base+" "+text).trim();const i=$("ci");if(i)i.value=base});
+  d.onState(({state})=>{const w=listening;listening=state==="listening";const m=$("mc");if(m)m.classList.toggle("rec",listening);if(w&&!listening){base="";if(sendFn)sendFn()}});
+  dic.reset=()=>{base=""};const m=$("mc");if(m)m.hidden=false}).catch(()=>{})}catch(e){}
+ go()}
+const pri=s=>/chest|breath|faint|bleed|stroke|unconscious|seizure/i.test(s)?"High":/fever|pain|vomit|injury|fracture|pregnan/i.test(s)?"Medium":"Low";
+function match(s){s=s.toLowerCase();return DOCS.map(d=>({d,c:d.k.split(" ").filter(w=>s.includes(w)).length})).filter(x=>x.c).sort((a,b)=>b.c-a.c).slice(0,2).map(x=>x.d.id)}
+function go(){
+ $("lo").hidden=!me;$("nav").hidden=!me;$("who").textContent=me?me.name+" · "+me.role:"Smart hospital portal";
+ if(!me){tab="";return login()}
+ const T=me.role==="patient"?[["doc","Doctors"],["ai","🤖 AI"],["vis","Visits"],["sos","🚑 SOS"]]:me.role==="doctor"?[["q","My queue"],["pf","Profile"]]:[["q","Queues"],["wk","Walk-in"],["amb","🚑 Ambulance"]];
+ if(!T.find(t=>t[0]===tab))tab=T[0][0];
+ $("nav").innerHTML=T.map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?"on":t[0]==="sos"?"sos":""}">${t[1]}</button>`).join("");
+ $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;book=null;sel=null;go()});
+ ({doc:docs,ai:ai,vis:visits,sos:sos,q:me.role==="doctor"?dq:rq,pf:profile,wk:walkin,amb:amb})[tab]()}
+$("lo").onclick=()=>{me=null;chat=[];try{speechSynthesis.cancel()}catch(e){}save();go()};
+function login(){
+ const su=mode==="up"&&role==="patient";
+ $("app").innerHTML=`<div class="card"><b>${su?"Create patient account":"Sign in"}</b>
+ <div class="seg" style="margin-top:10px">${["patient","doctor","reception"].map(r=>`<button data-r="${r}" class="${r===role?"on":""}">${r[0].toUpperCase()+r.slice(1)}</button>`).join("")}</div>
+ ${su?'<label>Full name</label><input id="nm" autocomplete="name">':""}
+ <label>${role==="patient"?"Username":"Login ID"}</label><input id="id" autocapitalize="none" autocomplete="username">
+ <label>Password</label><input id="pw" type="password" autocomplete="current-password">
+ ${err?`<div class="hint High">${esc(err)}</div>`:""}
+ <button class="btn" id="go">${su?"Create account":"Sign in"}</button>
+ ${role==="patient"?`<button class="btn s" id="sw">${su?"I already have an account":"New patient? Create account"}</button>`:""}</div>
+ <div class="card mu"><b>Demo logins</b><br>Doctor: d101 to d106, password doc123<br>Reception: reception, password rec123<br>Patients: create your own account.</div>`;
+ document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{role=b.dataset.r;mode="in";err="";login()});
+ if($("sw"))$("sw").onclick=()=>{mode=su?"in":"up";err="";login()};
+ $("go").onclick=async()=>{
+  const id=$("id").value.trim().toLowerCase(),pw=$("pw").value;err="";
+  if(!id||pw.length<4){err="Enter an ID and a password of at least 4 characters.";return login()}
+  const h=await sha(pw);
+  if(su){const nm=$("nm").value.trim();if(!nm)err="Please enter your name.";else if(D.U.find(u=>u.id===id))err="That username is taken.";else{me={id,role:"patient",name:nm,pw:h};D.U.push(me);save();return go()}}
+  else{const u=D.U.find(u=>u.id===id&&u.role===role&&u.pw===h);if(u){me=u;save();return go()}err="Wrong ID, password or role."}
+  login()}}
+function docCard(d,btn){return `<div class="card" style="border-left:7px solid ${d.c}"><div class="q"><div style="display:flex;gap:10px;align-items:center"><div class="av" style="background:${d.c}">${d.n.split(" ")[1][0]}</div><div><b>${d.n}</b><div class="mu">${d.d} · ${d.x} yrs</div></div></div>${btn?`<button class="btn sm org" data-b="${d.id}">Book</button>`:""}</div><div class="mu" style="margin-top:8px">${d.e}<br>🕘 ${tm(d)}</div></div>`}
+function dateOpts(d){const o=[];for(let i=0;i<10&&o.length<6;i++){const t=new Date();t.setDate(t.getDate()+i);if(d.days.includes(t.getDay()))o.push(ymd(t))}return o}
+function slots(id,date){const d=DOCS.find(x=>x.id===id),n=new Date(),cur=n.getHours()*60+n.getMinutes(),td=date===ymd(n),o=[];
+ for(let m=d.s*60;m<d.f*60;m+=30)o.push({m,off:D.A.some(a=>a.did===id&&a.date===date&&a.time===m&&a.st!=="Cancelled")||(td&&m<=cur)});return o}
+function startBook(id){book={id,date:dateOpts(DOCS.find(d=>d.id===id))[0],time:null,sy:""};go()}
+function bookForm(){const d=DOCS.find(x=>x.id===book.id);
+ return `<div class="card" style="border:2px solid ${d.c}"><b>Book ${d.n}</b><div class="mu">${tm(d)}</div>
+ <label>Date</label><select id="bd">${dateOpts(d).map(v=>`<option value="${v}" ${v===book.date?"selected":""}>${dl(v)}</option>`).join("")}</select>
+ <label>Time slot (30 min)</label><div class="slots">${slots(book.id,book.date).map(s=>`<button data-m="${s.m}" class="${book.time===s.m?"on":""}" ${s.off?"disabled":""}>${h12(s.m)}</button>`).join("")}</div>
+ <label>What is the problem?</label><textarea id="sy">${esc(book.sy)}</textarea><div class="mu High" id="bm"></div>
+ <button class="btn org" id="cf">Confirm appointment</button><button class="btn s" id="cx">Cancel</button></div>`}
+function wireBook(){
+ document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>startBook(b.dataset.b));
+ if(!book)return;
+ $("bd").onchange=()=>{book.date=$("bd").value;book.time=null;go()};
+ document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{book.time=+b.dataset.m;go()});
+ $("sy").oninput=()=>{book.sy=$("sy").value};
+ $("cx").onclick=()=>{book=null;go()};
+ $("cf").onclick=()=>{const s=$("sy").value.trim();if(book.time==null){$("bm").textContent="Please pick a time slot.";return}if(!s){$("bm").textContent="Please describe the problem.";return}
+  D.N++;D.A.push({tok:D.N,pid:me.id,name:me.name,did:book.id,sym:s,p:pri(s),st:"Waiting",note:"",date:book.date,time:book.time});book=null;tab="vis";save();go()}}
+function docs(){$("app").innerHTML=(book?bookForm():"")+DOCS.map(d=>docCard(d,true)).join("");wireBook()}
+function visits(){const v=D.A.filter(a=>a.pid===me.id).reverse();
+ $("app").innerHTML=v.length?v.map(a=>`<div class="card" style="border-left:7px solid ${col(a.did)}"><div class="q"><span><span class="tok">#${a.tok}</span> ${dn(a.did)}</span><span class="tag ${a.st==="Done"?"Low":"Medium"}">${a.st}</span></div><div class="mu">${esc(a.sym)}${when(a)}</div>${a.note?`<div class="hint"><b>Doctor’s notes</b><br>${esc(a.note)}</div>`:""}</div>`).join(""):'<div class="card mu">No visits yet. Book a doctor or ask the AI assistant.</div>'}
+function speak(t){if(!speakOn||!window.speechSynthesis)return;try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}}
+function ai(){
+ $("app").innerHTML=(book?bookForm():"")+`<div class="card"><b>🤖 AI doctor finder</b><div class="mu">Type or tap 🎤 and speak. I will suggest a doctor.</div><div class="msgs" id="ms" style="margin-top:10px"></div>
+ <div style="display:flex;gap:6px;margin-top:10px"><input id="ci" style="flex:1;min-width:0" placeholder="e.g. my knee hurts"><button class="ib" id="mc" ${dic?"":"hidden"}>🎤</button><button class="ib" id="sp">${speakOn?"🔊":"🔇"}</button><button class="btn sm" id="sd">Send</button></div></div>`;
+ wireBook();const ms=$("ms");
+ const add=(t,c,ids)=>{const m=document.createElement("div");m.className="m "+c;m.textContent=t;ms.appendChild(m);(ids||[]).forEach(id=>{const d=DOCS.find(x=>x.id===id);if(!d)return;const b=document.createElement("button");b.className="btn sm org";b.style.alignSelf="flex-start";b.textContent="Book "+d.n+" ("+d.d+")";b.onclick=()=>startBook(id);ms.appendChild(b)});ms.scrollTop=ms.scrollHeight;return m};
+ if(!chat.length)chat.push({r:"b",t:"Hi "+me.name.split(" ")[0]+"! What health problem are you facing?"});
+ chat.forEach(c=>add(c.t,c.r==="u"?"u":"b",c.ids));
+ const send=async()=>{const q=$("ci")&&$("ci").value.trim();if(!q||busy)return;$("ci").value="";chat.push({r:"u",t:q});add(q,"u");busy=true;const w=add("Thinking…","b");
+  let out;try{const s=await claude.use("sample");if(!s)throw 0;
+   const p=`You are a hospital front-desk assistant, not a doctor. Never diagnose. Doctors available: ${JSON.stringify(DOCS.map(d=>({id:d.id,name:d.n,dept:d.d,timings:tm(d),treats:d.k})))}. Suggest the best matching doctor id(s) for the patient's problem and mention their timings. If there are emergency signs (chest pain, trouble breathing, heavy bleeding, stroke signs) tell them to open the SOS tab or call the ambulance now. If unsure, ask one short question. Reply with JSON only: {"reply":"under 60 words, plain text","doctorIds":["D101"]}. Conversation:\n${chat.map(c=>(c.r==="u"?"Patient: ":"Assistant: ")+c.t).join("\n")}`;
+   out=await s.json(p,{cache:false});if(!out||!out.reply)throw 0}
+  catch(e){const m=match(q);out={reply:m.length?"These doctors may help. For severe symptoms use the SOS tab.":"I could not tell which specialist fits. A general physician is a good first step.",doctorIds:m.length?m:["D101"]}}
+  busy=false;w.remove();const ids=(out.doctorIds||[]).filter(i=>DOCS.some(d=>d.id===i)).slice(0,2);chat.push({r:"b",t:String(out.reply),ids});add(String(out.reply),"b",ids);speak(String(out.reply))};
+ sendFn=send;$("sd").onclick=send;$("ci").onkeydown=e=>{if(e.key==="Enter")send()};
+ $("sp").onclick=()=>{speakOn=!speakOn;$("sp").textContent=speakOn?"🔊":"🔇";if(!speakOn)try{speechSynthesis.cancel()}catch(e){}};
+ $("mc").onclick=async()=>{if(!dic)return;if(listening){try{await dic.stop()}catch(e){}return}
+  try{speechSynthesis.cancel()}catch(e){}speakOn=true;$("sp").textContent="🔊";dic.reset();try{await dic.start()}catch(e){$("ci").placeholder="Microphone unavailable, please type"}}}
+function sos(){
+ const free=FLEET.find(f=>!D.E.some(e=>e.amb===f.id&&e.st!=="Completed")),a=D.E.filter(e=>e.pid===me.id&&e.st!=="Completed").pop();
+ const call='<a class="btn red" href="tel:108">📞 Call 108 (emergency number in India)</a>';
+ if(a){const i=ST.indexOf(a.st),f=FLEET.find(x=>x.id===a.amb);
+  $("app").innerHTML=`<div class="card" style="border:2px solid var(--hi)"><b class="High">🚑 Ambulance request active</b><div class="pills">${ST.slice(0,4).map((s,j)=>`<span class="tag ${j<=i?"dn":""}">${s}</span>`).join("")}</div>
+  <p><b>Status:</b> ${a.amb?a.st:"Waiting for a free ambulance"}<br>${f?`<b>Ambulance:</b> ${f.id} · driver ${f.drv}<br><b>ETA:</b> about ${a.eta} min`:""}<br><b>Pickup:</b> ${esc(a.addr)}</p></div>`+call;return}
+ $("app").innerHTML=`<div class="card" style="border:2px solid var(--hi)"><b class="High">🚨 Emergency ambulance</b><div class="mu">${free?"Ambulances available now: "+FLEET.filter(f=>!D.E.some(e=>e.amb===f.id&&e.st!=="Completed")).length:"All ambulances busy, you will be queued"}</div>
+ <label>Emergency type</label><select id="et"><option>Accident or injury</option><option>Chest pain</option><option>Breathing problem</option><option>Pregnancy emergency</option><option>Unconscious or fainting</option><option>Other</option></select>
+ <label>Phone number</label><input id="ep" type="tel" inputmode="tel">
+ <label>Pickup address</label><input id="ea" placeholder="House, street, landmark"><button class="btn s" id="gl">📍 Use my location</button>
+ <div class="mu High" id="em"></div><button class="btn red" id="rq">🚨 Request ambulance now</button></div>`+call;
+ $("gl").onclick=()=>{try{navigator.geolocation.getCurrentPosition(p=>{$("ea").value="GPS "+p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5)},()=>{$("em").textContent="Location blocked. Please type the address."})}catch(e){$("em").textContent="Location unavailable. Please type the address."}};
+ $("rq").onclick=()=>{const ph=$("ep").value.trim(),ad=$("ea").value.trim();if(!ph||!ad){$("em").textContent="Phone and pickup address are required.";return}
+  D.E.push({id:Date.now(),pid:me.id,name:me.name,phone:ph,addr:ad,type:$("et").value,amb:free?free.id:null,st:"Dispatched",eta:free?6+Math.floor(Math.random()*10):null});save();sos()}}
+function amb(){const act=D.E.filter(e=>e.st!=="Completed");
+ const fl=FLEET.map(f=>{const u=D.E.find(e=>e.amb===f.id&&e.st!=="Completed");return `<span class="tag ${u?"High":"Low"}">${f.id} ${u?"busy":"free"}</span>`}).join(" ");
+ $("app").innerHTML=`<div class="card"><b>Fleet</b><div class="pills" style="margin:8px 0 0">${fl.replace(/class="tag/g,'class="tag dn')}</div></div>`+(act.length?act.map(e=>{const f=FLEET.find(x=>x.id===e.amb),fr=FLEET.find(x=>!D.E.some(z=>z.amb===x.id&&z.st!=="Completed"));
+  return `<div class="card" style="border-left:7px solid var(--hi)"><div class="q"><b>${esc(e.name)}</b><span class="tag High">${e.amb?e.st:"Waiting"}</span></div><div class="mu">${esc(e.type)}<br>📞 <a href="tel:${esc(e.phone)}">${esc(e.phone)}</a><br>📍 ${esc(e.addr)}${f?`<br>🚑 ${f.id} · ${f.drv} · ETA ${e.eta} min`:""}</div>
+  ${e.amb?(e.st!=="Completed"?`<button class="btn org" data-n="${e.id}">Mark: ${ST[ST.indexOf(e.st)+1]}</button>`:""):(fr?`<button class="btn org" data-a="${e.id}">Assign ${fr.id}</button>`:'<div class="hint">No ambulance free yet.</div>')}</div>`}).join(""):'<div class="card mu">No active ambulance requests.</div>');
+ document.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{const e=D.E.find(x=>x.id==b.dataset.n);e.st=ST[ST.indexOf(e.st)+1];save();amb()});
+ document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const e=D.E.find(x=>x.id==b.dataset.a),fr=FLEET.find(x=>!D.E.some(z=>z.amb===x.id&&z.st!=="Completed"));if(fr){e.amb=fr.id;e.st="Dispatched";e.eta=6+Math.floor(Math.random()*10);save()}amb()})}
+function qlist(list,open){const o={High:0,Medium:1,Low:2};list=list.filter(a=>a.st==="Waiting").sort((a,b)=>o[a.p]-o[b.p]||(a.date||"").localeCompare(b.date||"")||(a.time||0)-(b.time||0)||a.tok-b.tok);
+ return list.length?list.map(a=>`<div class="card" style="border-left:7px solid ${col(a.did)}"><div class="q"><div><span class="tok">#${a.tok}</span> ${esc(a.name)}<div class="mu">${esc(a.sym)}${open?"":" · "+dn(a.did)}${when(a)}</div></div><div style="text-align:right"><span class="tag ${a.p}">${a.p}</span>${open?`<br><button class="btn sm org" style="margin-top:6px" data-o="${a.tok}">Open</button>`:""}</div></div></div>`).join(""):'<div class="card mu">No patients waiting.</div>'}
+function dq(){
+ const mine=D.A.filter(a=>a.did===me.did),a=sel&&mine.find(x=>x.tok===sel&&x.st==="Waiting");
+ if(!a){sel=null;$("app").innerHTML=qlist(mine,true);document.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{sel=+b.dataset.o;go()});return}
+ $("app").innerHTML=`<div class="card"><div class="q"><div><span class="tok">#${a.tok}</span> <b>${esc(a.name)}</b></div><span class="tag ${a.p}">${a.p}</span></div><div class="mu">${when(a).slice(3)}</div><p><b>Symptoms</b><br>${esc(a.sym)}</p><label>Notes and prescription</label><textarea id="nt">${esc(a.note)}</textarea><button class="btn" id="dn">Complete visit</button><button class="btn s" id="bk">Back</button></div>`;
+ $("nt").oninput=()=>{a.note=$("nt").value};$("bk").onclick=()=>{sel=null;save();go()};$("dn").onclick=()=>{a.note=$("nt").value;a.st="Done";sel=null;save();go()}}
+function profile(){const d=DOCS.find(x=>x.id===me.did);$("app").innerHTML=docCard(d,false)+`<div class="card mu">Treats: ${d.k.split(" ").join(", ")}</div>`}
+function rq(){$("app").innerHTML=DOCS.map(d=>{const l=D.A.filter(a=>a.did===d.id&&a.st==="Waiting").length;return `<div class="card q" style="border-left:7px solid ${d.c}"><span><b>${d.n}</b><div class="mu">${d.d}</div></span><span class="tok">${l}</span></div>`}).join("")+"<b>Waiting patients</b><div style='margin-top:8px'>"+qlist(D.A,false)+"</div>"}
+function walkin(){
+ $("app").innerHTML=`<div class="card"><b>Walk-in check-in</b><label>Patient name</label><input id="wn"><label>Symptoms</label><textarea id="ws"></textarea><div id="wp"></div><label>Doctor</label><select id="wd">${DOCS.map(d=>`<option value="${d.id}">${d.n} (${d.d})</option>`).join("")}</select><button class="btn" id="wa">Issue token</button></div>`;
+ $("ws").oninput=()=>{const m=match($("ws").value);if(m.length){$("wd").value=m[0];$("wp").innerHTML=`<div class="hint">Suggested: <b>${dn(m[0])}</b></div>`}};
+ $("wa").onclick=()=>{const n=$("wn").value.trim(),s=$("ws").value.trim();if(!n||!s)return;D.N++;D.A.push({tok:D.N,pid:null,name:n,did:$("wd").value,sym:s,p:pri(s),st:"Waiting",note:"",date:ymd(new Date()),time:null});save();tab="q";go()}}
+init();
+</script>
+</body>
+</html>
